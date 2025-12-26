@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Instagram Chat UI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, Poppins, sans-serif;
+}
+
+body{
+  background:#0a0a0a;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* CHAT BOX */
+.chat-box{
+  width:380px;
+  height:640px;
+  background:#000;
+  border-radius:25px;
+  border:1px solid #262626;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+
+/* HEADER  */
+.header{
+  height:70px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:0 15px;
+  border-bottom:1px solid #262626;
+  color:#fff;
+}
+
+.header img{
+  width:40px;
+  height:40px;
+  border-radius:50%;
+}
+
+.name-sec{
+  display:flex;
+  flex-direction:column;
+}
+
+.name-sec h3{
+  font-size:15px;
+  margin-bottom:2px;
+}
+
+.online{
+  color:#32ff7e;
+  font-size:12px;
+}
+
+/* CHAT AREA  */
+.chat-area{
+  flex:1;
+  padding:12px;
+  overflow-y:auto;
+}
+
+.message{
+  max-width:75%;
+  padding:10px 12px;
+  border-radius:18px;
+  margin:8px 0;
+  font-size:14px;
+  line-height:1.3;
+  color:#fff;
+}
+
+.left{
+  background:#262626;
+  border-bottom-left-radius:5px;
+}
+
+.right{
+  background:#3797ff;
+  margin-left:auto;
+  border-bottom-right-radius:5px;
+}
+
+/* FOOTER */
+.footer{
+  height:70px;
+  border-top:1px solid #262626;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:0 10px;
+}
+
+.footer input{
+  flex:1;
+  background:#111;
+  border:none;
+  outline:none;
+  padding:12px;
+  border-radius:30px;
+  color:white;
+}
+
+.footer button{
+  background:#3797ff;
+  border:none;
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  font-size:18px;
+  cursor:pointer;
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat-box">
+
+  <!-- Header -->
+  <div class="header">
+    <img src="https://i.pravatar.cc/150?img=47">
+    <div class="name-sec">
+      <h3>Username</h3>
+      <span class="online">Active Now</span>
+    </div>
+  </div>
+
+  <!-- Chat -->
+  <div class="chat-area" id="chat">
+    <div class="message left">Hey there! 👋</div>
+    <div class="message right">Yo! What's up?</div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <input type="text" id="msg" placeholder="Message...">
+    <button onclick="sendMessage()">➤</button>
+  </div>
+
+</div>
+
+<script>
+function sendMessage(){
+  let input = document.getElementById("msg");
+  let text = input.value.trim();
+  if(text === "") return;
+
+  let chat = document.getElementById("chat");
+
+  let bubble = document.createElement("div");
+  bubble.className = "message right";
+  bubble.innerText = text;
+
+  chat.appendChild(bubble);
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>
+
